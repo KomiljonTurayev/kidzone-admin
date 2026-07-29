@@ -8,7 +8,7 @@ export const useLogin = () => {
     mutationFn: ({ email, password }: { email: string; password: string }) =>
       login(email, password),
     onSuccess: (data) => {
-      setToken(data.token);
+      setToken(data.token, data.expiresAt);
     },
   });
 };

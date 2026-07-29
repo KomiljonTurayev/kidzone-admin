@@ -1,5 +1,5 @@
 import axios, { type AxiosError, type AxiosResponse } from 'axios';
-import { getToken, clearToken } from '../lib/token';
+import { getToken, isTokenExpired, clearToken } from '../lib/token';
 
 // The response interceptor below unwraps `response.data` at runtime, so every
 // request resolves with the payload itself rather than an AxiosResponse.
@@ -22,6 +22,11 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = getToken();
+  if (token && isTokenExpired() && !config.url?.includes('/auth/login')) {
+    clearToken();
+    window.location.href = '/login';
+    return Promise.reject(new Error('Session expired'));
+  }
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

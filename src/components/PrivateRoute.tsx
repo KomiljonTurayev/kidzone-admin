@@ -1,6 +1,8 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { getToken } from '../lib/token';
+import { getToken, hasValidToken, clearToken } from '../lib/token';
 
 export default function PrivateRoute() {
-  return getToken() ? <Outlet /> : <Navigate to="/login" replace />;
+  const valid = hasValidToken();
+  if (!valid && getToken()) clearToken();
+  return valid ? <Outlet /> : <Navigate to="/login" replace />;
 }
