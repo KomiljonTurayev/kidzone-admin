@@ -64,3 +64,17 @@ export interface BannerRequest {
   endDate: string;
   order: number;
 }
+
+export interface CategoryDto {
+  id: string;
+  name: string;
+  iconUrl: string | null;
+  order: number;
+  createdAt: string;
+}
+
+export interface CategoryRequest {
+  name: string;
+  iconUrl: string | null;
+  order: number;
+}

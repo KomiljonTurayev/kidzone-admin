@@ -9,6 +9,8 @@ import StatsPage from './pages/StatsPage';
 import PushPage from './pages/PushPage';
 import BannersPage from './pages/BannersPage';
 import BannerFormPage from './pages/BannerFormPage';
+import CategoriesPage from './pages/CategoriesPage';
+import CategoryFormPage from './pages/CategoryFormPage';
 
 export const AppRoutes = () => (
   <Routes>
@@ -24,6 +26,9 @@ export const AppRoutes = () => (
         <Route path="/banners" element={<BannersPage />} />
         <Route path="/banners/new" element={<BannerFormPage key="new" />} />
         <Route path="/banners/:id/edit" element={<BannerFormPage key="edit" />} />
+        <Route path="/categories" element={<CategoriesPage />} />
+        <Route path="/categories/new" element={<CategoryFormPage key="new" />} />
+        <Route path="/categories/:id/edit" element={<CategoryFormPage key="edit" />} />
       </Route>
     </Route>
   </Routes>
