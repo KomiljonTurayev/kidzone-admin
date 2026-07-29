@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { useBanner, useCreateBanner, useUpdateBanner } from '../hooks/useBanners';
-import type { BannerRequest } from '../types';
+import type { BannerDto, BannerRequest } from '../types';
 
 const AGE_GROUPS = ['3-5', '6-8', '9-12'];
 
@@ -19,37 +19,30 @@ const toDateInput = (iso: string) => iso.slice(0, 10);
 export default function BannerFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = !!id;
-  const navigate = useNavigate();
 
   const { data: existing, isLoading } = useBanner(id ?? '');
+
+  if (isEdit && isLoading) return <p className="text-muted-foreground">Loading…</p>;
+
+  return <BannerForm key={id ?? 'new'} id={id} existing={existing} />;
+}
+
+function BannerForm({ id, existing }: { id?: string; existing?: BannerDto }) {
+  const isEdit = !!id;
+  const navigate = useNavigate();
+
   const { mutate: createBanner, isPending: creating } = useCreateBanner();
   const { mutate: updateBanner, isPending: updating } = useUpdateBanner();
 
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [imageUrl, setImageUrl] = useState('');
-  const [link, setLink] = useState('');
-  const [targetAgeGroup, setTargetAgeGroup] = useState('');
-  const [active, setActive] = useState(true);
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [order, setOrder] = useState(0);
-
-  useEffect(() => {
-    if (existing) {
-      setTitle(existing.title);
-      setDescription(existing.description);
-      setImageUrl(existing.imageUrl);
-      setLink(existing.link);
-      setTargetAgeGroup(existing.targetAgeGroup ?? '');
-      setActive(existing.active);
-      setStartDate(toDateInput(existing.startDate));
-      setEndDate(toDateInput(existing.endDate));
-      setOrder(existing.order);
-    }
-  }, [existing]);
-
-  if (isEdit && isLoading) return <p className="text-muted-foreground">Loading…</p>;
+  const [title, setTitle] = useState(existing?.title ?? '');
+  const [description, setDescription] = useState(existing?.description ?? '');
+  const [imageUrl, setImageUrl] = useState(existing?.imageUrl ?? '');
+  const [link, setLink] = useState(existing?.link ?? '');
+  const [targetAgeGroup, setTargetAgeGroup] = useState(existing?.targetAgeGroup ?? '');
+  const [active, setActive] = useState(existing?.active ?? true);
+  const [startDate, setStartDate] = useState(existing ? toDateInput(existing.startDate) : '');
+  const [endDate, setEndDate] = useState(existing ? toDateInput(existing.endDate) : '');
+  const [order, setOrder] = useState(existing?.order ?? 0);
 
   const buildRequest = (): BannerRequest => ({
     title,
