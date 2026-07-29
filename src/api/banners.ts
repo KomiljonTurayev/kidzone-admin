@@ -1,17 +1,10 @@
-import api from './axios';
+import { createCrudApi } from './crud';
 import type { BannerDto, BannerRequest } from '../types';
 
-export const listBanners = () =>
-  api.get<BannerDto[]>('/admin/banners');
+const crud = createCrudApi<BannerDto, BannerRequest>('/admin/banners');
 
-export const getBanner = (id: string) =>
-  api.get<BannerDto>(`/admin/banners/${id}`);
-
-export const createBanner = (data: BannerRequest) =>
-  api.post<BannerDto>('/admin/banners', data);
-
-export const updateBanner = (id: string, data: BannerRequest) =>
-  api.put<BannerDto>(`/admin/banners/${id}`, data);
-
-export const deleteBanner = (id: string) =>
-  api.delete(`/admin/banners/${id}`);
+export const listBanners = crud.list;
+export const getBanner = crud.get;
+export const createBanner = crud.create;
+export const updateBanner = crud.update;
+export const deleteBanner = crud.remove;

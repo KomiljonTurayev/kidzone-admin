@@ -1,33 +1,17 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { listBanners, getBanner, createBanner, updateBanner, deleteBanner } from '../api/banners';
-import type { BannerRequest } from '../types';
+import { createCrudHooks } from './useCrudResource';
+import * as bannersApi from '../api/banners';
+import type { BannerDto, BannerRequest } from '../types';
 
-export const useBanners = () =>
-  useQuery({ queryKey: ['banners'], queryFn: listBanners });
+const { useList, useItem, useCreate, useUpdate, useDelete } = createCrudHooks<BannerDto, BannerRequest>('banners', {
+  list: () => bannersApi.listBanners(),
+  get: (id) => bannersApi.getBanner(id),
+  create: (data) => bannersApi.createBanner(data),
+  update: (id, data) => bannersApi.updateBanner(id, data),
+  remove: (id) => bannersApi.deleteBanner(id),
+});
 
-export const useBanner = (id: string) =>
-  useQuery({ queryKey: ['banners', id], queryFn: () => getBanner(id), enabled: !!id, staleTime: Infinity });
-
-export const useCreateBanner = () => {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (data: BannerRequest) => createBanner(data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['banners'] }),
-  });
-};
-
-export const useUpdateBanner = () => {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: BannerRequest }) => updateBanner(id, data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['banners'] }),
-  });
-};
-
-export const useDeleteBanner = () => {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: deleteBanner,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['banners'] }),
-  });
-};
+export const useBanners = useList;
+export const useBanner = useItem;
+export const useCreateBanner = useCreate;
+export const useUpdateBanner = useUpdate;
+export const useDeleteBanner = useDelete;
