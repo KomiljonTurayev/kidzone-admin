@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
-interface CrudApi<TDto, TRequest> {
+export interface CrudApi<TDto, TRequest> {
   list: () => Promise<TDto[]>;
   get: (id: string) => Promise<TDto>;
   create: (data: TRequest) => Promise<TDto>;
