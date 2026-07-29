@@ -78,3 +78,9 @@ export interface CategoryRequest {
   iconUrl: string | null;
   order: number;
 }
+
+export interface StreakReminderRunDto {
+  id: string;
+  ranAt: string;
+  remindersSent: number;
+}

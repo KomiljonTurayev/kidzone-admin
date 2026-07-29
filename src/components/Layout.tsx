@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, BarChart2, Bell, Image, Tags, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Users, BarChart2, Bell, Image, Tags, Flame, LogOut, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLogout } from '../hooks/useAuth';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,7 @@ const navItems = [
   { to: '/push', label: 'Push', icon: Bell },
   { to: '/banners', label: 'Banners', icon: Image },
   { to: '/categories', label: 'Categories', icon: Tags },
+  { to: '/streak-reminders', label: 'Streak Reminders', icon: Flame },
 ];
 
 export default function Layout() {

@@ -11,6 +11,7 @@ import BannersPage from './pages/BannersPage';
 import BannerFormPage from './pages/BannerFormPage';
 import CategoriesPage from './pages/CategoriesPage';
 import CategoryFormPage from './pages/CategoryFormPage';
+import StreakRemindersPage from './pages/StreakRemindersPage';
 
 export const AppRoutes = () => (
   <Routes>
@@ -29,6 +30,7 @@ export const AppRoutes = () => (
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/categories/new" element={<CategoryFormPage key="new" />} />
         <Route path="/categories/:id/edit" element={<CategoryFormPage key="edit" />} />
+        <Route path="/streak-reminders" element={<StreakRemindersPage />} />
       </Route>
     </Route>
   </Routes>
