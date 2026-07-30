@@ -13,9 +13,10 @@ export default function CategoryFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = !!id;
 
-  const { data: existing, isLoading } = useCategory(id ?? '');
+  const { data: existing, isLoading, error } = useCategory(id ?? '');
 
   if (isEdit && isLoading) return <p className="text-muted-foreground">Loading…</p>;
+  if (isEdit && (error || !existing)) return <p className="text-destructive">Category not found.</p>;
 
   return <CategoryForm key={id ?? 'new'} id={id} existing={existing} />;
 }

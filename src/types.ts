@@ -14,6 +14,7 @@ export interface PagedUsersDto {
   total: number;
   page: number;
   size: number;
+  bannedTotal: number;
 }
 
 export interface DailyStatsDto {

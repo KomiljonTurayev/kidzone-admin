@@ -17,7 +17,7 @@ const mockUser: UserDto = {
   lastActiveAt: '2026-01-02T00:00:00Z',
 };
 
-const mockPage: PagedUsersDto = { users: [mockUser], total: 1, page: 0, size: 20 };
+const mockPage: PagedUsersDto = { users: [mockUser], total: 1, page: 0, size: 20, bannedTotal: 0 };
 
 function createWrapper() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

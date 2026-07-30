@@ -3,22 +3,20 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useDailyStats, useTopGames } from '../hooks/useStats';
 import { useUsers } from '../hooks/useUsers';
 
-const today = new Date().toISOString().slice(0, 10);
-
 export default function DashboardPage() {
+  const today = new Date().toISOString().slice(0, 10);
   const { data: users } = useUsers(0);
   const { data: daily } = useDailyStats(today, today);
   const { data: games } = useTopGames();
 
   const todayStats = daily?.[0];
   const topGame = games?.[0];
-  const bannedCount = users?.users.filter((u) => u.status === 'banned').length ?? 0;
 
   const summaryCards = [
     {
       title: 'Total Users',
       value: users?.total ?? '—',
-      sub: `${bannedCount} banned`,
+      sub: `${users?.bannedTotal ?? 0} banned`,
       icon: Users,
     },
     {

@@ -20,9 +20,10 @@ export default function BannerFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = !!id;
 
-  const { data: existing, isLoading } = useBanner(id ?? '');
+  const { data: existing, isLoading, error } = useBanner(id ?? '');
 
   if (isEdit && isLoading) return <p className="text-muted-foreground">Loading…</p>;
+  if (isEdit && (error || !existing)) return <p className="text-destructive">Banner not found.</p>;
 
   return <BannerForm key={id ?? 'new'} id={id} existing={existing} />;
 }
