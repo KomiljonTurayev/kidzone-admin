@@ -12,8 +12,8 @@ import type { BannerDto, BannerRequest } from '../types';
 
 const AGE_GROUPS = ['3-5', '6-8', '9-12'];
 
-const toIsoStart = (d: string) => new Date(`${d}T00:00:00`).toISOString();
-const toIsoEnd = (d: string) => new Date(`${d}T23:59:59`).toISOString();
+const toIsoStart = (d: string) => new Date(`${d}T00:00:00Z`).toISOString();
+const toIsoEnd = (d: string) => new Date(`${d}T23:59:59Z`).toISOString();
 const toDateInput = (iso: string) => iso.slice(0, 10);
 
 export default function BannerFormPage() {
