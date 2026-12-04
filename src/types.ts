@@ -5,8 +5,26 @@ export interface UserDto {
   ageGroup: string;
   status: 'active' | 'banned';
   fcmToken: string | null;
+  activityMonitoringConsent: boolean;
   createdAt: string | null;
   lastActiveAt: string | null;
+}
+
+export interface UserActivityDto {
+  eventId: string;
+  profileId: string;
+  eventType: string;
+  occurredAt: string | null;
+  sessionId: string | null;
+  gameId: string | null;
+  durationSeconds: number | null;
+  level: number | null;
+  errorCode: string | null;
+}
+
+export interface UserActivityPageDto {
+  events: UserActivityDto[];
+  nextCursor: string | null;
 }
 
 export interface PagedUsersDto {

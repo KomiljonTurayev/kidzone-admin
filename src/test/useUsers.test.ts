@@ -3,8 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import * as usersApi from '../api/users';
-import { useUsers, useUser, useDeleteUser, useBanUser, useUnbanUser } from '../hooks/useUsers';
-import type { PagedUsersDto, UserDto } from '../types';
+import { useUsers, useUser, useUserActivity, useDeleteUser, useBanUser, useUnbanUser } from '../hooks/useUsers';
+import type { PagedUsersDto, UserActivityPageDto, UserDto } from '../types';
 
 const mockUser: UserDto = {
   uid: 'u1',
@@ -13,6 +13,7 @@ const mockUser: UserDto = {
   ageGroup: '6-8',
   status: 'active',
   fcmToken: null,
+  activityMonitoringConsent: false,
   createdAt: '2026-01-01T00:00:00Z',
   lastActiveAt: '2026-01-02T00:00:00Z',
 };
@@ -54,6 +55,21 @@ describe('useUser', () => {
     const { wrapper } = createWrapper();
     renderHook(() => useUser(''), { wrapper });
     expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe('useUserActivity', () => {
+  beforeEach(() => vi.restoreAllMocks());
+
+  it('fetches the requested activity page by cursor', async () => {
+    const activityPage: UserActivityPageDto = { events: [], nextCursor: null };
+    const spy = vi.spyOn(usersApi, 'getUserActivity').mockResolvedValue(activityPage);
+    const { wrapper } = createWrapper();
+    const { result } = renderHook(() => useUserActivity('u1', 'event-1'), { wrapper });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(spy).toHaveBeenCalledWith('u1', 'event-1');
+    expect(result.current.data).toEqual(activityPage);
   });
 });
 
